@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>💸 Smart Expense Tracker</h1>
+
+<!-- TOTAL CARD -->
+<div class="total-card">
+    <h2>Total Spent</h2>
+    <p>₹ {{ total }}</p>
+</div>
+
+<!-- ADD EXPENSE FORM -->
+<form method="POST" class="expense-form">
+    <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+    <input type="text" name="category" placeholder="Category" required>
+    <input type="text" name="description" placeholder="Description">
+    <button type="submit">Add Expense</button>
+</form>
+
+<!-- EXPENSE TABLE -->
+<table>
+    <tr>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Action</th>
+    </tr>
+
+    {% for expense in expenses %}
+    <tr>
+        <td>₹{{ expense.amount }}</td>
+        <td>{{ expense.category }}</td>
+        <td>{{ expense.description }}</td>
+        <td>
+            <form action="/delete/{{ expense.id }}" method="POST">
+                <button class="delete-btn" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
